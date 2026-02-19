@@ -1,48 +1,70 @@
-/* ... Keep all Part 1 styles here ... */
+/* ... Keep Part 1 & 2 styles ... */
 
-/* Controls Section */
-.controls {
-    background: white;
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.filter-group, .sort-group {
-    margin-bottom: 1rem;
-}
-
-.controls h3 {
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #777;
-}
-
-.button-group {
+/* Toggle Buttons */
+.card-actions {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
 }
 
-.filter-btn, .sort-btn {
-    padding: 0.5rem 1rem;
-    border: 2px solid #667eea;
-    background: white;
-    color: #667eea;
+.toggle-btn {
+    flex: 1;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
     border-radius: 6px;
-    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    transition: all 0.2s;
 }
 
-.filter-btn:hover, .sort-btn:hover {
-    background: #f0f2ff;
+.toggle-btn:hover {
+    background: #e9ecef;
+    border-color: #667eea;
 }
 
-.filter-btn.active, .sort-btn.active {
-    background: #667eea;
-    color: white;
+/* Visibility Logic */
+.ingredients-container, .steps-container {
+    display: none; /* Hidden by default */
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ingredients-container.visible, .steps-container.visible {
+    display: block; /* Shown when active */
+}
+
+.ingredients-container { background: #f8f9fa; }
+.steps-container { background: #f0f8ff; }
+
+/* Nested Steps Styling */
+.steps-list, .substeps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.steps-list > li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+/* The number circle for main steps */
+.steps-list > li::before {
+    content: "•"; /* Fallback or use counters as in your guide */
+    position: absolute;
+    left: 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.substeps-list {
+    margin-left: 1rem;
+    border-left: 2px solid #667eea;
+    padding-left: 1rem;
+    margin-top: 0.5rem;
 }
