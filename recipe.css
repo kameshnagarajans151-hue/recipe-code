@@ -1,70 +1,56 @@
-/* ... Keep Part 1 & 2 styles ... */
-
-/* Toggle Buttons */
-.card-actions {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #eee;
-}
-
-.toggle-btn {
-    flex: 1;
-    padding: 0.5rem;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.2s;
-}
-
-.toggle-btn:hover {
-    background: #e9ecef;
-    border-color: #667eea;
-}
-
-/* Visibility Logic */
-.ingredients-container, .steps-container {
-    display: none; /* Hidden by default */
-    margin-top: 1rem;
-    padding: 1rem;
-    border-radius: 8px;
-    text-align: left;
-}
-
-.ingredients-container.visible, .steps-container.visible {
-    display: block; /* Shown when active */
-}
-
-.ingredients-container { background: #f8f9fa; }
-.steps-container { background: #f0f8ff; }
-
-/* Nested Steps Styling */
-.steps-list, .substeps-list {
-    list-style: none;
-    padding: 0;
-}
-
-.steps-list > li {
+/* Search Container */
+.search-container {
+    max-width: 500px;
+    margin: 1.5rem auto 0;
     position: relative;
-    padding-left: 2rem;
-    margin-bottom: 0.75rem;
 }
 
-/* The number circle for main steps */
-.steps-list > li::before {
-    content: "•"; /* Fallback or use counters as in your guide */
+#search-input {
+    width: 100%;
+    padding: 0.8rem 2.5rem 0.8rem 1rem;
+    border-radius: 25px;
+    border: none;
+    font-size: 1rem;
+}
+
+#search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.5);
+}
+
+.clear-btn {
     position: absolute;
-    left: 0;
-    color: #667eea;
-    font-weight: bold;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #999;
+    display: none;
 }
 
-.substeps-list {
-    margin-left: 1rem;
-    border-left: 2px solid #667eea;
-    padding-left: 1rem;
-    margin-top: 0.5rem;
+/* Favorite Button */
+.recipe-card { position: relative; } /* Needed for absolute positioning */
+
+.favorite-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
 }
+
+.favorite-btn:hover { transform: scale(1.1); }
+.recipe-info { text-align: center; margin-bottom: 1rem; font-weight: 600; color: #666; }
