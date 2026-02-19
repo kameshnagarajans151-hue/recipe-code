@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeJS - Advanced Cooking Companion</title>
+    <link rel="stylesheet" href="recipe.css">
+</head>
+<body>
+    
+    <header>
+        <div class="header-content">
+            <h1>🍳 RecipeJS</h1>
+            <p>Your Functional Cooking Companion</p>
+            
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Search recipes or ingredients..."
+                    autocomplete="off"
+                >
+                <button id="clear-search" class="clear-btn" title="Clear Search">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <section class="controls">
+            <div class="filter-group">
+                <h3>Filter by Difficulty:</h3>
+                <div class="button-group">
+                    <button class="filter-btn active" data-filter="all">Show All</button>
+                    <button class="filter-btn" data-filter="easy">Easy</button>
+                    <button class="filter-btn" data-filter="medium">Medium</button>
+                    <button class="filter-btn" data-filter="hard">Hard</button>
+                    <button class="filter-btn" data-filter="quick">Quick (< 30 min)</button>
+                    <button class="filter-btn" data-filter="favorites">❤️ Favorites Only</button>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <h3>Sort by:</h3>
+                <div class="button-group">
+                    <button class="sort-btn" data-sort="name">Name (A-Z)</button>
+                    <button class="sort-btn" data-sort="time">Time (Fastest First)</button>
+                    <button class="sort-btn active" data-sort="none">Default Order</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="recipe-info">
+            <p id="recipe-count">Showing 8 of 8 recipes</p>
+        </div>
+
+        <div id="recipe-container">
+            <div class="loader">Loading recipes...</div>
+        </div>
+    </main>
+    
+    <script src="recipe.js"></script>
+</body>
+</html>
